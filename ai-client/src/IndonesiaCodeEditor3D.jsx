@@ -3,19 +3,27 @@ import { Html } from "@react-three/drei";
 
 function IndonesiaCodeEditor3D({ code, setCode, onRun, onRunWithFix }) {
   return (
-    <Html position={[-0.5, 1.2, -1]} transform occlude>
-      <div style={{
-        width: 440,
-        height: 280,
-        background: "linear-gradient(145deg, #001d3d, #001326)",
-        border: "2px solid #00a8ff",
-        borderRadius: 12,
-        padding: "10px 12px",
-        color: "#fff700",
-        fontFamily: "Indonesia, monospace",
-        fontSize: 12,
-        boxShadow: "0 0 20px rgba(3,244,255,0.3)",
-      }}>
+    <Html
+      position={[-0.5, 1.2, -1]}
+      transform
+      occlude
+      pointerEvents="auto"
+    >
+      <div
+        onPointerDown={(e) => e.stopPropagation()}
+        style={{
+          width: 440,
+          height: 280,
+          background: "linear-gradient(145deg, #001d3d, #001326)",
+          border: "2px solid #00a8ff",
+          borderRadius: 12,
+          padding: "10px 12px",
+          color: "#fff700",
+          fontFamily: "Indonesia, monospace",
+          fontSize: 12,
+          boxShadow: "0 0 20px rgba(3,244,255,0.3)",
+        }}
+      >
         <div style={{
           fontWeight: 700,
           fontSize: 14,
