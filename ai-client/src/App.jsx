@@ -64,7 +64,7 @@ function AudioEffect({ isSpeaking }) {
   return null;
 }
 
-const API_URL = 'http://localhost:5001';
+const API_URL = 'http://localhost:5174';
 
 export default function App() {
   const [prompt, setPrompt] = useState('');
