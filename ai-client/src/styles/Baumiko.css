@@ -1,0 +1,357 @@
+/* Baumiko Design System - Indonesia Theme 2026 */
+
+:root {
+  /* Colors - Indonesia Inspired */
+  --background: #0a0a0a;
+  --background-light: #1a1a1a;
+  --background-dark: #000000;
+  --primary: #00a8ff;
+  --primary-dark: #008cd6;
+  --accent: #fff700;
+  --accent-warm: #ff6b35;
+  --text: #f2f2f2;
+  --text-muted: #8b8b8b;
+  --text-dark: #5a5a5a;
+  --border: #2a2a2a;
+  --border-light: #3a3a3a;
+  --shadow: rgba(0, 168, 255, 0.3);
+  --glow: rgba(0, 168, 255, 0.6);
+  
+  /* Indonesia Flag Colors */
+  --indonesia-red: #ff0000;
+  --indonesia-white: #ffffff;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+/* Baumiko Background */
+.baumiko-background {
+  background: linear-gradient(135deg, var(--background-dark) 0%, var(--background) 50%, var(--background-light) 100%);
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+.baumiko-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(0, 168, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Sidebar */
+.baumiko-sidebar {
+  background: var(--background-light);
+  border-right: 2px solid var(--primary);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  padding: var(--spacing-lg);
+  box-shadow: 4px 0 20px var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+/* Buttons */
+.baumiko-button {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-shadow: 0 0 10px var(--glow);
+  box-shadow: 0 4px 15px var(--shadow);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.baumiko-button:hover {
+  background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 100%);
+  box-shadow: 0 6px 20px var(--glow);
+  transform: translateY(-2px);
+}
+
+.baumiko-button:active {
+  transform: translateY(0);
+}
+
+.baumiko-button-secondary {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.baumiko-button-secondary:hover {
+  background: var(--border);
+  color: var(--text);
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.baumiko-button-accent {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-warm) 100%);
+  border-color: var(--accent);
+  color: var(--background-dark);
+  text-shadow: none;
+}
+
+.baumiko-button-accent:hover {
+  box-shadow: 0 6px 20px rgba(255, 247, 0, 0.4);
+}
+
+/* Cards */
+.baumiko-card {
+  background: var(--background-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all var(--transition-normal);
+}
+
+.baumiko-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 8px 30px var(--shadow);
+}
+
+/* Badges */
+.baumiko-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.baumiko-badge-primary {
+  background: var(--primary);
+  color: var(--text);
+  box-shadow: 0 0 10px var(--shadow);
+}
+
+.baumiko-badge-accent {
+  background: var(--accent);
+  color: var(--background-dark);
+}
+
+.baumiko-badge-kimi {
+  background: linear-gradient(90deg, #ff00ff, #ff6b6b);
+  color: white;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  border: 1px solid #ff00ff;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+}
+
+/* Slogan */
+.baumiko-slogan {
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--accent-warm) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  padding: var(--spacing-md);
+  border-bottom: 2px solid var(--border);
+  margin-bottom: var(--spacing-lg);
+  letter-spacing: 2px;
+}
+
+/* Panel Headers */
+.baumiko-panel-header {
+  background: linear-gradient(90deg, var(--primary) 0%, transparent 100%);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: var(--spacing-md);
+}
+
+/* Inputs */
+.baumiko-input {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--text);
+  font-size: 14px;
+  transition: all var(--transition-normal);
+  width: 100%;
+}
+
+.baumiko-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--shadow);
+}
+
+.baumiko-input::placeholder {
+  color: var(--text-dark);
+}
+
+/* Textarea for Code */
+.baumiko-textarea {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  color: #58a6ff;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  width: 100%;
+  min-height: 200px;
+  resize: vertical;
+}
+
+.baumiko-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 15px var(--shadow);
+}
+
+/* Status Indicators */
+.baumiko-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.baumiko-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.baumiko-status.online::before {
+  background: #00ff00;
+  box-shadow: 0 0 10px #00ff00;
+}
+
+.baumiko-status.offline::before {
+  background: #ff0000;
+  box-shadow: 0 0 10px #ff0000;
+}
+
+.baumiko-status.warning::before {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* Glow Effects */
+.baumiko-glow {
+  box-shadow: 0 0 20px var(--glow);
+}
+
+.baumiko-glow-text {
+  text-shadow: 0 0 20px var(--glow);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Animation */
+@keyframes baumiko-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--shadow);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--glow);
+  }
+}
+
+.baumiko-pulse {
+  animation: baumiko-pulse 2s infinite;
+}
+
+@keyframes baumiko-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.baumiko-float {
+  animation: baumiko-float 3s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .baumiko-sidebar {
+    border-radius: 0;
+    border-right: none;
+    border-bottom: 2px solid var(--primary);
+  }
+  
+  .baumiko-slogan {
+    font-size: 14px;
+  }
+}

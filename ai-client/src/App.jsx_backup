@@ -1,0 +1,172 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+
+const API_URL = 'http://localhost:5001';
+
+export default function App() {
+  const [prompt, setPrompt] = useState('');
+  const [modelId] = useState('max-ai');
+  const [response, setResponse] = useState('');
+  const [models, setModels] = useState([]);
+  const [repos, setRepos] = useState([]);
+  const [files, setFiles] = useState([]);
+
+  useEffect(() => {
+    const fetchModels = async () => {
+      try {
+        const res = await axios.get(`${API_URL}/api/models`);
+        setModels(res.data.models);
+      } catch (e) {
+        console.error(e);
+      }
+    };
+
+    const fetchRepos = async () => {
+      try {
+        const res = await axios.get(`${API_URL}/github/repos`);
+        setRepos(res.data.repos);
+      } catch (e) {
+        console.error(e);
+      }
+    };
+
+    const fetchFiles = async () => {
+      try {
+        const res = await axios.get(`${API_URL}/drive/list`);
+        setFiles(res.data.files);
+      } catch (e) {
+        console.error(e);
+      }
+    };
+
+    fetchModels();
+    fetchRepos();
+    fetchFiles();
+  }, []);
+
+  const handleChatSubmit = async () => {
+    if (!prompt.trim()) return;
+
+    try {
+      const res = await axios.post(`${API_URL}/api/chat`, {
+        modelId,
+        prompt
+      });
+      setResponse(JSON.stringify(res.data, null, 2));
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  return (
+    <div style={{
+      backgroundColor: '#0d1117',
+      color: '#c9d1d9',
+      fontFamily: 'Arial, sans-serif',
+      padding: 16,
+      minHeight: '100vh'
+    }}>
+      <h1 style={{ color: '#58a6ff' }}>
+        🚀 AL‑Matrx AI Dashboard
+      </h1>
+
+      {/* نماذج AI */}
+      <h2 style={{ color: '#f0f6fc', marginTop: 16 }}>
+        🤖 قائمة النماذج الذكية
+      </h2>
+      <ul>
+        {models.length === 0 ? (
+          <li style={{ color: '#8b949e' }}>جارٍ تحميل النماذج...</li>
+        ) : (
+          models.map(m => (
+            <li key={m.id} style={{ color: '#8b949e', margin: '4px 0' }}>
+              <strong>{m.name}</strong> — {m.provider}
+            </li>
+          ))
+        )}
+      </ul>
+
+      {/* شات مع Max AI */}
+      <h2 style={{ color: '#f0f6fc', marginTop: 16 }}>
+        📩 شات مع Max AI
+      </h2>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <input
+          placeholder="اكتب طلبك للذكاء الاصطناعي..."
+          value={prompt}
+          onChange={e => setPrompt(e.target.value)}
+          style={{
+            padding: 10,
+            backgroundColor: '#161b22',
+            color: '#c9d1d9',
+            border: '1px solid #30363d',
+            borderRadius: 4,
+            width: '100%'
+          }}
+        />
+        <button
+          onClick={handleChatSubmit}
+          style={{
+            padding: 10,
+            backgroundColor: '#2ea44f',
+            color: 'white',
+            border: 'none',
+            borderRadius: 4,
+            cursor: 'pointer'
+          }}
+        >
+          🤖 إرسال الطلب
+        </button>
+      </div>
+      <pre style={{
+        fontSize: 12,
+        backgroundColor: '#161b22',
+        padding: 10,
+        borderRadius: 4,
+        marginTop: 8,
+        maxHeight: 200,
+        overflowY: 'auto'
+      }}>
+        {response || 'الخطة ستظهر هنا...'}
+      </pre>
+
+      {/* ملفات Google Drive */}
+      <h2 style={{ color: '#f0f6fc', marginTop: 16 }}>
+        📁 ملفات Google Drive
+      </h2>
+      <ul>
+        {files.length === 0 ? (
+          <li style={{ color: '#8b949e' }}>لا توجد ملفات حاليًا.</li>
+        ) : (
+          files.map(f => (
+            <li key={f.id} style={{ color: '#8b949e', margin: '4px 0' }}>
+              <strong>{f.name}</strong> ({f.mimeType})
+            </li>
+          ))
+        )}
+      </ul>
+
+      {/* مستودعات GitHub */}
+      <h2 style={{ color: '#f0f6fc', marginTop: 16 }}>
+        🐙 مستودعات GitHub
+      </h2>
+      <ul>
+        {repos.length === 0 ? (
+          <li style={{ color: '#8b949e' }}>جارٍ تحميل المستودعات...</li>
+        ) : (
+          repos.map(r => (
+            <li key={r.id} style={{ color: '#8b949e', margin: '4px 0' }}>
+              <strong>{r.name}</strong> — {r.description || 'لا يوجد وصف'}
+            </li>
+          ))
+        )}
+      </ul>
+
+      <p style={{ color: '#8b949e', marginTop: 20, fontSize: 12 }}>
+        🟢 السيرفر: <code style={{ color: '#f0f6fc' }}>http://localhost:5001</code>
+        <br />
+        🟢 الواجهة: <code style={{ color: '#f0f6fc' }}>http://localhost:5175</code>
+      </p>
+    </div>
+  );
+}
