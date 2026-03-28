@@ -232,6 +232,7 @@ export default function App() {
       {/* 3D Canvas Layer */}
       <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }}>
         <Canvas shadows camera={{ position: [0, 1.5, 4], fov: 60 }}>
+          <React.Suspense fallback={null}>
           <ambientLight intensity={0.3} />
           <directionalLight position={[5, 5, 5]} intensity={0.8} />
           
@@ -263,6 +264,7 @@ export default function App() {
           <IndonesiaIconsGallery icons={icons} />
           
           {/* Spot Light متحرك عند الكلام */}
+          </React.Suspense>
           <AnimatedSpotLight isSpeaking={isMaxSpeaking} />
           
           {/* Point Light ذهبي حول الـ Agent */}

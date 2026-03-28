@@ -21,6 +21,11 @@ print("تم إنشاء_icon بنجاح")
   const [iconPath, setIconPath] = useState("icon32.png");
   const [isGeneratingIcon, setIsGeneratingIcon] = useState(false);
 
+  const generateIcon = () => {
+    setIsGeneratingIcon(true);
+    setTimeout(() => setIsGeneratingIcon(false), 2000);
+  };
+
   const runPythonCode = async () => {
     try {
       const res = await fetch("http://localhost:5001/api/icon/execute", {
